@@ -1,0 +1,1748 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Трейдинг с нуля — Курс с теорией и практикой</title>
+<style>
+    /* ===== CSS ПЕРЕМЕННЫЕ ===== */
+    :root {
+        --bg: #0b0f17;
+        --bg-alt: #111827;
+        --card: #161e2e;
+        --card-hover: #1c2638;
+        --border: #243043;
+        --text: #e6edf6;
+        --text-muted: #8b98ab;
+        --accent: #22d3a5;
+        --accent-dark: #16a67e;
+        --accent-soft: rgba(34, 211, 165, 0.12);
+        --danger: #f45b69;
+        --warning: #f4b942;
+        --info: #5b9df4;
+        --radius: 16px;
+        --radius-sm: 10px;
+        --shadow: 0 10px 30px rgba(0,0,0,0.35);
+        --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        --max-width: 1100px;
+    }
+
+    /* ===== БАЗОВЫЕ СТИЛИ ===== */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.65;
+        -webkit-font-smoothing: antialiased;
+        overflow-x: hidden;
+    }
+
+    ::selection { background: var(--accent); color: #04261d; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .container { max-width: var(--max-width); margin: 0 auto; padding: 0 20px; }
+    section { padding: 64px 0; }
+
+    .section-title {
+        font-size: clamp(1.5rem, 4vw, 2rem);
+        font-weight: 800;
+        margin-bottom: 12px;
+        letter-spacing: -0.02em;
+    }
+    .section-title::after {
+        content: '';
+        display: block;
+        width: 56px;
+        height: 4px;
+        background: var(--accent);
+        border-radius: 2px;
+        margin-top: 12px;
+    }
+    .section-sub {
+        color: var(--text-muted);
+        max-width: 680px;
+        margin-bottom: 36px;
+        font-size: 1rem;
+    }
+
+    /* ===== КНОПКИ ===== */
+    .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 14px 28px;
+        border-radius: var(--radius-sm);
+        border: none;
+        font-size: 1rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: var(--transition);
+        font-family: inherit;
+        text-decoration: none;
+    }
+    .btn-primary {
+        background: var(--accent);
+        color: #04261d;
+        box-shadow: 0 6px 20px rgba(34, 211, 165, 0.25);
+    }
+    .btn-primary:hover {
+        background: var(--accent-dark);
+        transform: translateY(-2px);
+        box-shadow: 0 10px 26px rgba(34, 211, 165, 0.35);
+        text-decoration: none;
+    }
+    .btn-primary:active { transform: translateY(0); }
+    .btn-ghost {
+        background: transparent;
+        color: var(--accent);
+        border: 1.5px solid var(--border);
+    }
+    .btn-ghost:hover { border-color: var(--accent); background: var(--accent-soft); text-decoration: none; }
+
+    /* ===== HERO ===== */
+    .hero {
+        padding: 100px 0 80px;
+        text-align: center;
+        position: relative;
+        background:
+            radial-gradient(ellipse 60% 50% at 50% 0%, rgba(34,211,165,0.13), transparent 70%),
+            var(--bg);
+        overflow: hidden;
+    }
+    .hero::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background-image:
+            linear-gradient(rgba(36,48,67,0.35) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(36,48,67,0.35) 1px, transparent 1px);
+        background-size: 48px 48px;
+        mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, black, transparent 75%);
+        -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, black, transparent 75%);
+        pointer-events: none;
+    }
+    .hero-content { position: relative; z-index: 1; }
+    .hero-badge {
+        display: inline-block;
+        padding: 6px 16px;
+        border-radius: 999px;
+        background: var(--accent-soft);
+        color: var(--accent);
+        font-size: 0.82rem;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        margin-bottom: 24px;
+        border: 1px solid rgba(34,211,165,0.3);
+    }
+    .hero h1 {
+        font-size: clamp(2rem, 6vw, 3.4rem);
+        font-weight: 900;
+        line-height: 1.12;
+        letter-spacing: -0.03em;
+        margin-bottom: 20px;
+        max-width: 800px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+    .hero h1 .grad {
+        background: linear-gradient(90deg, var(--accent), #4ade80);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+    .hero p {
+        font-size: clamp(1rem, 2.5vw, 1.18rem);
+        color: var(--text-muted);
+        max-width: 620px;
+        margin: 0 auto 36px;
+    }
+    .hero-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+    /* ===== ЧТО ТАКОЕ ТРЕЙДИНГ ===== */
+    .about-grid {
+        display: grid;
+        gap: 20px;
+        grid-template-columns: 1fr;
+    }
+    .about-card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 28px;
+        transition: var(--transition);
+    }
+    .about-card:hover { border-color: rgba(34,211,165,0.4); transform: translateY(-3px); }
+    .about-icon { font-size: 2rem; margin-bottom: 12px; display: block; }
+    .about-card h3 { font-size: 1.15rem; margin-bottom: 8px; }
+    .about-card p { color: var(--text-muted); font-size: 0.95rem; }
+
+    /* ===== МОДУЛИ С ТЕОРИЕЙ ===== */
+    .modules-grid {
+        display: grid;
+        gap: 20px;
+        grid-template-columns: 1fr;
+    }
+    .module-card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        overflow: hidden;
+        transition: var(--transition);
+    }
+    .module-card:hover { border-color: rgba(34,211,165,0.35); box-shadow: var(--shadow); }
+
+    .module-head {
+        padding: 26px 26px 20px;
+        display: flex;
+        gap: 16px;
+        align-items: flex-start;
+        cursor: pointer;
+        transition: var(--transition);
+        background: transparent;
+        border: none;
+        width: 100%;
+        text-align: left;
+        color: inherit;
+        font-family: inherit;
+    }
+    .module-head:hover { background: var(--card-hover); }
+
+    .module-num {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        border-radius: 12px;
+        background: var(--accent-soft);
+        color: var(--accent);
+        font-weight: 800;
+        font-size: 1.1rem;
+        flex-shrink: 0;
+    }
+    .module-head-text { flex: 1; }
+    .module-card h3 { font-size: 1.15rem; margin-bottom: 6px; }
+    .module-head p { color: var(--text-muted); font-size: 0.92rem; }
+
+    .module-toggle {
+        flex-shrink: 0;
+        width: 28px;
+        height: 28px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        background: var(--bg-alt);
+        color: var(--accent);
+        font-size: 1.2rem;
+        font-weight: 700;
+        transition: var(--transition);
+        margin-top: 8px;
+    }
+    .module-card.open .module-toggle { transform: rotate(45deg); background: var(--accent); color: #04261d; }
+
+    .module-body {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.5s ease;
+        background: var(--bg-alt);
+    }
+    .module-card.open .module-body { max-height: 3000px; }
+    .module-body-inner { padding: 4px 26px 26px; }
+
+    .theory-block { margin-bottom: 20px; }
+    .theory-block:last-child { margin-bottom: 0; }
+    .theory-block h4 {
+        font-size: 0.95rem;
+        color: var(--accent);
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        margin-bottom: 8px;
+        font-weight: 700;
+    }
+    .theory-block p { color: var(--text-muted); font-size: 0.92rem; margin-bottom: 10px; }
+    .theory-block ul { margin-left: 20px; color: var(--text-muted); font-size: 0.92rem; }
+    .theory-block li { margin-bottom: 6px; }
+    .theory-block li strong { color: var(--text); }
+
+    .example-box {
+        background: var(--card);
+        border-left: 3px solid var(--accent);
+        border-radius: var(--radius-sm);
+        padding: 14px 18px;
+        margin: 12px 0;
+        font-size: 0.9rem;
+        color: var(--text-muted);
+    }
+    .example-box strong { color: var(--text); }
+    .example-box.warn { border-left-color: var(--warning); }
+    .example-box.danger { border-left-color: var(--danger); }
+
+    .formula {
+        display: inline-block;
+        background: var(--card);
+        padding: 3px 10px;
+        border-radius: 6px;
+        font-family: 'Courier New', monospace;
+        font-size: 0.88rem;
+        color: var(--accent);
+        border: 1px solid var(--border);
+    }
+
+    /* ===== ПРАКТИКА ===== */
+    .practice-grid { display: grid; gap: 20px; grid-template-columns: 1fr; }
+
+    .task-card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 26px;
+        transition: var(--transition);
+    }
+    .task-card.solved { border-color: rgba(34,211,165,0.5); box-shadow: 0 0 24px rgba(34,211,165,0.1); }
+
+    .task-badge {
+        display: inline-block;
+        padding: 4px 12px;
+        border-radius: 999px;
+        font-size: 0.72rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        margin-bottom: 12px;
+    }
+    .task-badge.calc { background: rgba(91,157,244,0.15); color: var(--info); }
+    .task-badge.analysis { background: rgba(244,185,66,0.15); color: var(--warning); }
+    .task-badge.decision { background: rgba(244,91,105,0.15); color: var(--danger); }
+    .task-badge.plan { background: rgba(34,211,165,0.15); color: var(--accent); }
+
+    .task-card h3 { font-size: 1.08rem; margin-bottom: 10px; }
+    .task-card > p { color: var(--text-muted); font-size: 0.93rem; margin-bottom: 16px; }
+
+    .task-input-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+    .task-input {
+        flex: 1;
+        min-width: 140px;
+        padding: 12px 16px;
+        background: var(--bg-alt);
+        border: 1.5px solid var(--border);
+        border-radius: var(--radius-sm);
+        color: var(--text);
+        font-size: 0.95rem;
+        font-family: inherit;
+        transition: var(--transition);
+    }
+    .task-input:focus { outline: none; border-color: var(--accent); }
+    .task-input::placeholder { color: var(--text-muted); }
+
+    .task-feedback {
+        padding: 12px 16px;
+        border-radius: var(--radius-sm);
+        font-size: 0.9rem;
+        margin-top: 12px;
+        display: none;
+        animation: fadeIn 0.4s ease;
+    }
+    .task-feedback.show { display: block; }
+    .task-feedback.ok { background: var(--accent-soft); color: var(--accent); border-left: 3px solid var(--accent); }
+    .task-feedback.err { background: rgba(244,91,105,0.1); color: var(--danger); border-left: 3px solid var(--danger); }
+
+    .task-options { display: flex; flex-direction: column; gap: 8px; margin-bottom: 8px; }
+    .task-option {
+        text-align: left;
+        padding: 12px 16px;
+        background: var(--bg-alt);
+        border: 1.5px solid var(--border);
+        border-radius: var(--radius-sm);
+        color: var(--text);
+        font-size: 0.93rem;
+        cursor: pointer;
+        transition: var(--transition);
+        font-family: inherit;
+    }
+    .task-option:hover { border-color: var(--accent); background: var(--card-hover); }
+    .task-option.correct { border-color: var(--accent); background: var(--accent-soft); }
+    .task-option.wrong { border-color: var(--danger); background: rgba(244,91,105,0.1); }
+    .task-option:disabled { cursor: default; }
+    .task-option:disabled:hover { border-color: var(--border); background: var(--bg-alt); }
+    .task-option.correct:disabled:hover { border-color: var(--accent); background: var(--accent-soft); }
+    .task-option.wrong:disabled:hover { border-color: var(--danger); background: rgba(244,91,105,0.1); }
+
+    .task-hint {
+        margin-top: 8px;
+        font-size: 0.85rem;
+        color: var(--text-muted);
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: none;
+        border: none;
+        font-family: inherit;
+        padding: 0;
+    }
+    .task-hint:hover { color: var(--accent); }
+    .task-hint-text {
+        display: none;
+        margin-top: 8px;
+        padding: 10px 14px;
+        background: var(--bg-alt);
+        border-radius: var(--radius-sm);
+        font-size: 0.85rem;
+        color: var(--text-muted);
+        border-left: 3px solid var(--info);
+    }
+    .task-hint-text.show { display: block; animation: fadeIn 0.3s ease; }
+
+    .practice-progress {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 18px 24px;
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        margin-bottom: 24px;
+        flex-wrap: wrap;
+    }
+    .practice-progress-bar-wrap {
+        flex: 1;
+        min-width: 120px;
+        height: 8px;
+        background: var(--bg-alt);
+        border-radius: 4px;
+        overflow: hidden;
+    }
+    .practice-progress-fill {
+        height: 100%;
+        width: 0%;
+        background: linear-gradient(90deg, var(--accent), #4ade80);
+        border-radius: 4px;
+        transition: width 0.4s ease;
+    }
+    .practice-progress-text { font-size: 0.9rem; color: var(--text-muted); font-weight: 600; }
+    .practice-progress-text span { color: var(--accent); }
+
+    /* ===== КВИЗ ===== */
+    .quiz-wrap {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 32px;
+        box-shadow: var(--shadow);
+    }
+    .quiz-progress { display: flex; gap: 6px; margin-bottom: 24px; }
+    .quiz-progress-bar {
+        flex: 1;
+        height: 6px;
+        border-radius: 3px;
+        background: var(--border);
+        transition: var(--transition);
+    }
+    .quiz-progress-bar.active { background: var(--accent); }
+    .quiz-progress-bar.done { background: var(--accent-dark); }
+
+    .quiz-step { display: none; animation: fadeIn 0.4s ease; }
+    .quiz-step.active { display: block; }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(8px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .quiz-question { font-size: 1.2rem; font-weight: 700; margin-bottom: 20px; }
+    .quiz-qnum {
+        color: var(--accent);
+        font-size: 0.85rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        display: block;
+        margin-bottom: 6px;
+    }
+    .quiz-options { display: flex; flex-direction: column; gap: 10px; }
+    .quiz-option {
+        text-align: left;
+        padding: 14px 18px;
+        background: var(--bg-alt);
+        border: 1.5px solid var(--border);
+        border-radius: var(--radius-sm);
+        color: var(--text);
+        font-size: 0.97rem;
+        cursor: pointer;
+        transition: var(--transition);
+        font-family: inherit;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+    .quiz-option:hover { border-color: var(--accent); background: var(--card-hover); }
+    .quiz-option .letter {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 28px;
+        height: 28px;
+        border-radius: 8px;
+        background: var(--border);
+        font-weight: 700;
+        font-size: 0.85rem;
+        flex-shrink: 0;
+        transition: var(--transition);
+    }
+    .quiz-option.correct { border-color: var(--accent); background: var(--accent-soft); }
+    .quiz-option.correct .letter { background: var(--accent); color: #04261d; }
+    .quiz-option.wrong { border-color: var(--danger); background: rgba(244,91,105,0.1); }
+    .quiz-option.wrong .letter { background: var(--danger); color: #fff; }
+    .quiz-option:disabled { cursor: default; }
+    .quiz-option:disabled:hover { border-color: var(--border); background: var(--bg-alt); }
+    .quiz-option.correct:disabled:hover { border-color: var(--accent); background: var(--accent-soft); }
+    .quiz-option.wrong:disabled:hover { border-color: var(--danger); background: rgba(244,91,105,0.1); }
+
+    .quiz-explanation {
+        margin-top: 16px;
+        padding: 14px 18px;
+        border-radius: var(--radius-sm);
+        background: var(--bg-alt);
+        border-left: 3px solid var(--accent);
+        font-size: 0.9rem;
+        color: var(--text-muted);
+        display: none;
+        animation: fadeIn 0.4s ease;
+    }
+    .quiz-explanation.show { display: block; }
+    .quiz-explanation strong { color: var(--text); }
+
+    .quiz-nav { margin-top: 20px; display: flex; justify-content: flex-end; }
+    .quiz-result { text-align: center; padding: 20px 0; display: none; }
+    .quiz-result.show { display: block; animation: fadeIn 0.5s ease; }
+    .quiz-score {
+        font-size: 3.5rem;
+        font-weight: 900;
+        color: var(--accent);
+        line-height: 1;
+        margin-bottom: 8px;
+    }
+    .quiz-score small { font-size: 1.4rem; color: var(--text-muted); font-weight: 700; }
+    .quiz-verdict { font-size: 1.25rem; font-weight: 700; margin-bottom: 12px; }
+    .quiz-result p { color: var(--text-muted); margin-bottom: 24px; }
+
+    /* ===== СЛОВАРЬ ===== */
+    .accordion { display: flex; flex-direction: column; gap: 10px; }
+    .acc-item {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+        overflow: hidden;
+        transition: var(--transition);
+    }
+    .acc-item.open { border-color: rgba(34,211,165,0.4); }
+    .acc-header {
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+        padding: 18px 22px;
+        background: transparent;
+        border: none;
+        color: var(--text);
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        font-family: inherit;
+        text-align: left;
+        transition: var(--transition);
+    }
+    .acc-header:hover { color: var(--accent); }
+    .acc-icon {
+        flex-shrink: 0;
+        width: 24px;
+        height: 24px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        background: var(--bg-alt);
+        color: var(--accent);
+        font-size: 1.1rem;
+        font-weight: 700;
+        transition: var(--transition);
+    }
+    .acc-item.open .acc-icon { transform: rotate(45deg); background: var(--accent); color: #04261d; }
+    .acc-body { max-height: 0; overflow: hidden; transition: max-height 0.35s ease, padding 0.35s ease; padding: 0 22px; }
+    .acc-item.open .acc-body { max-height: 300px; padding: 0 22px 20px; }
+    .acc-body p { color: var(--text-muted); font-size: 0.93rem; }
+
+    /* ===== ЧЕК-ЛИСТ ===== */
+    .checklist-wrap {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 28px;
+        box-shadow: var(--shadow);
+    }
+    .checklist-progress-text {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 10px;
+        font-size: 0.9rem;
+        color: var(--text-muted);
+        font-weight: 600;
+    }
+    .checklist-progress-text span:last-child { color: var(--accent); }
+    .checklist-track { height: 8px; background: var(--bg-alt); border-radius: 4px; overflow: hidden; margin-bottom: 24px; }
+    .checklist-fill {
+        height: 100%;
+        width: 0%;
+        background: linear-gradient(90deg, var(--accent), #4ade80);
+        border-radius: 4px;
+        transition: width 0.4s ease;
+    }
+    .check-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 14px;
+        padding: 14px 4px;
+        border-bottom: 1px solid var(--border);
+        cursor: pointer;
+        transition: var(--transition);
+    }
+    .check-item:last-child { border-bottom: none; }
+    .check-item:hover { padding-left: 8px; }
+    .check-item input[type="checkbox"] {
+        appearance: none;
+        -webkit-appearance: none;
+        width: 24px;
+        height: 24px;
+        border-radius: 7px;
+        border: 2px solid var(--border);
+        background: var(--bg-alt);
+        cursor: pointer;
+        flex-shrink: 0;
+        margin-top: 2px;
+        position: relative;
+        transition: var(--transition);
+    }
+    .check-item input[type="checkbox"]:checked { background: var(--accent); border-color: var(--accent); }
+    .check-item input[type="checkbox"]:checked::after {
+        content: '✓';
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #04261d;
+        font-size: 15px;
+        font-weight: 900;
+    }
+    .check-text { font-size: 0.97rem; transition: var(--transition); }
+    .check-item input:checked ~ .check-text {
+        color: var(--text-muted);
+        text-decoration: line-through;
+        text-decoration-color: rgba(139,152,171,0.5);
+    }
+
+    /* ===== ДИСКЛЕЙМЕР ===== */
+    .disclaimer {
+        background: rgba(244,185,66,0.06);
+        border: 1px solid rgba(244,185,66,0.25);
+        border-radius: var(--radius);
+        padding: 28px;
+        display: flex;
+        gap: 18px;
+        align-items: flex-start;
+    }
+    .disclaimer-icon { font-size: 1.8rem; flex-shrink: 0; line-height: 1; }
+    .disclaimer h3 { color: var(--warning); font-size: 1.1rem; margin-bottom: 8px; }
+    .disclaimer p { color: var(--text-muted); font-size: 0.93rem; }
+    .disclaimer p + p { margin-top: 8px; }
+
+    /* ===== ФУТЕР ===== */
+    footer { border-top: 1px solid var(--border); padding: 40px 0; margin-top: 40px; text-align: center; }
+    .footer-logo { font-size: 1.3rem; font-weight: 800; color: var(--accent); margin-bottom: 10px; }
+    footer p { color: var(--text-muted); font-size: 0.88rem; }
+    footer p + p { margin-top: 6px; }
+
+    /* ===== АДАПТИВ ===== */
+    @media (min-width: 640px) {
+        .about-grid { grid-template-columns: repeat(3, 1fr); }
+        .practice-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (min-width: 900px) {
+        section { padding: 80px 0; }
+        .hero { padding: 130px 0 100px; }
+        .quiz-wrap { padding: 44px; }
+        .about-card { padding: 32px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+            animation-duration: 0.01ms !important;
+            transition-duration: 0.01ms !important;
+            scroll-behavior: auto !important;
+        }
+    }
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     HERO
+============================================================ -->
+<header class="hero" id="top">
+    <div class="container hero-content">
+        <span class="hero-badge">Курс для начинающих · Теория + Практика</span>
+        <h1>Освой трейдинг <span class="grad">с нуля</span> — от теории к первой осознанной сделке</h1>
+        <p>Полноценная база: 5 модулей с теорией, 6 практических заданий с проверкой, квиз, словарь и чек-лист. Всё простым языком и без воды.</p>
+        <div class="hero-actions">
+            <a href="#modules" class="btn btn-primary">Начать обучение →</a>
+            <a href="#practice" class="btn btn-ghost">Сразу к практике</a>
+        </div>
+    </div>
+</header>
+
+<main>
+
+<!-- ============================================================
+     ЧТО ТАКОЕ ТРЕЙДИНГ
+============================================================ -->
+<section id="about">
+    <div class="container">
+        <h2 class="section-title">Что такое трейдинг?</h2>
+        <p class="section-sub">Простыми словами — это покупка и продажа финансовых активов (акций, валют, криптовалют) с целью заработать на изменении их цены. Звучит просто, но требует знаний, дисциплины и управления рисками.</p>
+
+        <div class="about-grid">
+            <article class="about-card">
+                <span class="about-icon">📈</span>
+                <h3>Заработок на движении цены</h3>
+                <p>Трейдер покупает актив дешевле и продаёт дороже (или наоборот — продаёт в долг и выкупает дешевле). Прибыль — это разница в цене за вычетом комиссий.</p>
+            </article>
+            <article class="about-card">
+                <span class="about-icon">⚖️</span>
+                <h3>Риск и доходность рядом</h3>
+                <p>Чем выше потенциальная прибыль, тем выше риск потерять деньги. Успешный трейдер не «угадывает», а управляет вероятностями и ограничивает убытки.</p>
+            </article>
+            <article class="about-card">
+                <span class="about-icon">🧠</span>
+                <h3>Это навык, а не лотерея</h3>
+                <p>Трейдинг — профессия, где решают анализ, дисциплина и психология. Эмоциональные решения — главная причина потерь новичков.</p>
+            </article>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================
+     МОДУЛИ С ТЕОРИЕЙ
+============================================================ -->
+<section id="modules" style="background:var(--bg-alt);">
+    <div class="container">
+        <h2 class="section-title">Модули обучения</h2>
+        <p class="section-sub">5 модулей с подробной теорией. Нажмите на модуль, чтобы раскрыть материал: определения, формулы, примеры и типичные ошибки.</p>
+
+        <div class="modules-grid" id="modulesGrid">
+            <!-- Модули генерируются JS из массива MODULES -->
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================
+     ПРАКТИКА
+============================================================ -->
+<section id="practice">
+    <div class="container">
+        <h2 class="section-title">Практические задания</h2>
+        <p class="section-sub">6 заданий: расчёты, анализ ситуаций и составление плана. Проверяйте ответы — прогресс сохраняется в браузере.</p>
+
+        <div class="practice-progress">
+            <span class="practice-progress-text">Решено: <span id="practiceDone">0</span> из <span id="practiceTotal">6</span></span>
+            <div class="practice-progress-bar-wrap">
+                <div class="practice-progress-fill" id="practiceFill"></div>
+            </div>
+            <button class="btn btn-ghost" style="padding:8px 16px;font-size:0.85rem" onclick="resetPractice()">Сбросить</button>
+        </div>
+
+        <div class="practice-grid" id="practiceGrid">
+            <!-- Задания генерируются JS из массива TASKS -->
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================
+     КВИЗ
+============================================================ -->
+<section id="quiz" style="background:var(--bg-alt);">
+    <div class="container">
+        <h2 class="section-title">Проверь себя</h2>
+        <p class="section-sub">5 вопросов на базовые знания. Отвечай честно — это поможет понять, что стоит повторить.</p>
+
+        <div class="quiz-wrap">
+            <div class="quiz-progress" id="quizProgress"></div>
+            <div id="quizSteps"></div>
+
+            <div class="quiz-result" id="quizResult">
+                <div class="quiz-score" id="quizScore">0<small>/5</small></div>
+                <div class="quiz-verdict" id="quizVerdict"></div>
+                <p id="quizResultText"></p>
+                <button class="btn btn-primary" onclick="restartQuiz()">Пройти заново</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================
+     СЛОВАРЬ
+============================================================ -->
+<section id="glossary">
+    <div class="container">
+        <h2 class="section-title">Словарь трейдера</h2>
+        <p class="section-sub">12 терминов, которые встречаются в каждой сделке. Нажми, чтобы раскрыть определение.</p>
+
+        <div class="accordion" id="accordion"></div>
+    </div>
+</section>
+
+<!-- ============================================================
+     ЧЕК-ЛИСТ
+============================================================ -->
+<section id="checklist" style="background:var(--bg-alt);">
+    <div class="container">
+        <h2 class="section-title">Чек-лист новичка</h2>
+        <p class="section-sub">Отмечай шаги, которые уже выполнил. Прогресс сохраняется в браузере — можно вернуться позже.</p>
+
+        <div class="checklist-wrap">
+            <div class="checklist-progress-text">
+                <span>Твой прогресс</span>
+                <span id="checkProgressText">0 из 8</span>
+            </div>
+            <div class="checklist-track">
+                <div class="checklist-fill" id="checkFill"></div>
+            </div>
+            <div id="checklistItems"></div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================
+     ДИСКЛЕЙМЕР
+============================================================ -->
+<section id="disclaimer">
+    <div class="container">
+        <div class="disclaimer">
+            <div class="disclaimer-icon">⚠️</div>
+            <div>
+                <h3>Важно: риск потери денег</h3>
+                <p>Трейдинг связан с высоким риском. Большинство начинающих трейдеров теряют свой первый депозит. Никогда не инвестируйте деньги, потеря которых ухудшит вашу жизнь.</p>
+                <p>Материалы на этом сайте носят исключительно образовательный характер и не являются финансовой или инвестиционной рекомендацией. Перед реальной торговлей проконсультируйтесь со специалистом и потренируйтесь на демо-счёте.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+</main>
+
+<footer>
+    <div class="container">
+        <div class="footer-logo">📊 TradeStart</div>
+        <p>Интерактивный курс трейдинга для начинающих: теория и практика.</p>
+        <p>© 2024 TradeStart. Все материалы — в образовательных целях.</p>
+    </div>
+</footer>
+
+<script>
+/* ============================================================
+   1. МОДУЛИ — данные с теорией
+   Чтобы добавить модуль — добавьте объект в массив MODULES.
+============================================================ */
+const MODULES = [
+    {
+        num: '01',
+        title: 'Основы рынка и инструменты',
+        short: 'Чем отличаются акции, форекс и криптовалюты, какие бывают рынки и как на них выходить.',
+        theory: [
+            {
+                h: 'Что такое финансовый рынок',
+                text: 'Это место (физическое или электронное), где покупатели и продавцы встречаются, чтобы обменять активы: акции, валюты, сырьё, криптовалюту. Цена формируется спросом и предложением. Когда покупателей больше — цена растёт, когда продавцов — падает.'
+            },
+            {
+                h: 'Основные инструменты трейдера',
+                list: [
+                    '<strong>Акции</strong> — доля в компании. Купив акцию, вы становитесь совладельцем. Цена зависит от прибыли компании, новостей и настроений рынка.',
+                    '<strong>Форекс (Forex)</strong> — рынок валютных пар (EUR/USD, USD/JPY). Работает 24/5, высокая ликвидность. Цена зависит от экономик стран и ставок ЦБ.',
+                    '<strong>Криптовалюта</strong> — цифровые активы (Bitcoin, Ethereum). Работает 24/7, очень высокая волатильность. Молодой рынок с большими рисками.',
+                    '<strong>Фьючерсы и CFD</strong> — производные инструменты. Позволяют торговать без владения активом, часто с плечом. Для новичков — повышенный риск.'
+                ]
+            },
+            {
+                h: 'Кто есть на рынке',
+                list: [
+                    '<strong>Биржа</strong> — площадка, где сводятся заявки (NYSE, NASDAQ, Binance).',
+                    '<strong>Брокер</strong> — посредник между вами и биржей. У каждого — свои комиссии и спреды.',
+                    '<strong>Маркет-мейкеры</strong> — обеспечивают ликвидность, постоянно выставляя заявки.',
+                    '<strong>Розничные трейдеры</strong> — частные лица, как вы. Не могут двигать рынок, поэтому должны следовать за крупными игроками.'
+                ]
+            },
+            {
+                h: 'Типичные ошибки новичков',
+                list: [
+                    'Начинать с крипты и плеча — самый быстрый способ потерять депозит.',
+                    'Торговать на всех рынках сразу, не освоив ни один.',
+                    'Не учитывать комиссии и спред — они съедают прибыль при частой торговле.'
+                ]
+            }
+        ]
+    },
+    {
+        num: '02',
+        title: 'Анализ: технический и фундаментальный',
+        short: 'Как читать графики, свечи и уровни, а также понимать влияние новостей и отчётов.',
+        theory: [
+            {
+                h: 'Два подхода к анализу',
+                text: 'Технический анализ (ТА) изучает график и историю цены — ищет паттерны и уровни. Фундаментальный анализ (ФА) изучает причины движения цены: экономику, отчёты, новости. Профессионалы часто сочетают оба: ФА даёт направление, ТА — точку входа.'
+            },
+            {
+                h: 'Японские свечи',
+                text: 'Каждая свеча показывает 4 цены за период: Open (открытие), High (максимум), Low (минимум), Close (закрытие). Тело — между Open и Close. Тени (фитили) — крайние точки. Зелёная свеча: Close > Open (рост). Красная: Close < Open (падение).'
+            },
+            {
+                h: 'Ключевые понятия ТА',
+                list: [
+                    '<strong>Уровни поддержки и сопротивления</strong> — зоны, где цена ранее разворачивалась. Поддержка «держит» цену снизу, сопротивление — сверху.',
+                    '<strong>Тренд</strong> — направление движения: восходящий (higher highs, higher lows), нисходящий (lower highs, lower lows) или боковой.',
+                    '<strong>Объёмы</strong> — подтверждают движение. Рост цены на большом объёме сильнее, чем на малом.',
+                    '<strong>Индикаторы</strong> — скользящие средние (MA), RSI, MACD. Это производные от цены, а не «волшебные кнопки».'
+                ]
+            },
+            {
+                h: 'Что важно в фундаментальном анализе',
+                list: [
+                    'Для акций — отчёты компаний, прибыль, дивиденды, решения ФРС.',
+                    'Для форекс — ставки ЦБ, инфляция, безработица, ВВП.',
+                    'Для крипты — новости регуляторов, обновления сети, крупные покупки/продажи.',
+                    'Экономический календарь — обязателен: в дни важных новостей волатильность резко растёт.'
+                ]
+            },
+            {
+                h: 'Типичная ошибка',
+                text: 'Новички верят, что индикатор «предсказывает» цену. На деле индикаторы лишь описывают прошлое. Ни один индикатор не даёт 100% точности — всегда работайте с риском.'
+            }
+        ]
+    },
+    {
+        num: '03',
+        title: 'Управление рисками и мани-менеджмент',
+        short: 'Главный навык выживания: как не потерять депозит, рассчитать размер позиции и поставить стоп-лосс.',
+        theory: [
+            {
+                h: 'Почему это важнее анализа',
+                text: 'Даже гениальный анализ не даёт 100% прибыльных сделок. Управление риском определяет, доживёте ли вы до прибыльной серии. Правило №1: сохранить капитал. Правило №2: не забывать правило №1.'
+            },
+            {
+                h: 'Правило 1–2%',
+                text: 'Риск на одну сделку не должен превышать 1–2% депозита. При депозите $1000 риск $10–20. Серия из 10 убытков подряд (а такое бывает) отнимет лишь 10–20% депозита — вы останетесь в игре.'
+            },
+            {
+                h: 'Как рассчитать размер позиции',
+                text: 'Формула:',
+                formula: 'Размер позиции = (Депозит × % риска) / Расстояние до стоп-лосса',
+                example: 'Депозит $1000, риск 2% = $20. Стоп-лосс в 50 пунктов от входа. Размер позиции = 20 / 50 = 0.4 лота (условно). Главное — риск в деньгах фиксирован.'
+            },
+            {
+                h: 'Стоп-лосс и тейк-профит',
+                list: [
+                    '<strong>Стоп-лосс (SL)</strong> — обязательный ордер. Ставится ДО входа в сделку, а не «когда уже болит».',
+                    '<strong>Тейк-профит (TP)</strong> — фиксация прибыли на заданном уровне. Помогает не жадничать.',
+                    '<strong>Риск/прибыль (R:R)</strong> — соотношение. Минимум 1:2 — риск $1 ради $2. Тогда даже при 40% прибыльных сделок вы в плюсе.',
+                    '<strong>Трейлинг-стоп</strong> — стоп, который двигается за ценой, защищая прибыль.'
+                ]
+            },
+            {
+                h: 'Плечо (Leverage)',
+                text: 'Плечо 1:100 означает, что на $10 вы можете открыть сделку на $1000. Прибыль и убыток умножаются. Новичку безопаснее торговать без плеча или с минимальным (1:2, 1:5). Плечо — это не «больше заработать», а «быстрее потерять».'
+            },
+            {
+                h: 'Типичные ошибки',
+                list: [
+                    'Торговать без стоп-лосса «в надежде, что отскочит».',
+                    'Увеличивать позицию после убытка (мартингейл) — прямой путь к обнулению.',
+                    'Рисковать 10–20% депозита в одной сделке.',
+                    'Передвигать стоп-лосс «подальше», чтобы не фиксировать убыток.'
+                ]
+            }
+        ]
+    },
+    {
+        num: '04',
+        title: 'Психология трейдера',
+        short: 'Жадность, страх и тильт — как распознать эмоции и не дать им разрушить торговый план.',
+        theory: [
+            {
+                h: 'Почему психология решает',
+                text: 'Рынок — это столкновение эмоций тысяч людей. Страх и жадность движут ценой. Трейдер, не контролирующий свои эмоции, теряет деньги даже с хорошей стратегией. Дисциплина важнее интеллекта.'
+            },
+            {
+                h: 'Главные эмоции-разрушители',
+                list: [
+                    '<strong>Страх упустить (FOMO)</strong> — покупка на пике из-за боязни не успеть. Часто заканчивается убытком.',
+                    '<strong>Жадность</strong> — не фиксировать прибыль, «пусть ещё растёт». Цена разворачивается — прибыль превращается в убыток.',
+                    '<strong>Страх убытка</strong> — закрывать прибыльные сделки слишком рано, а убыточные держать «до победного».',
+                    '<strong>Тильт</strong> — состояние после серии убытков, когда трейдер пытается «отыграться». Самая частая причина слитых депозитов.'
+                ]
+            },
+            {
+                h: 'Практические правила',
+                list: [
+                    'Торгуйте по плану: вход, стоп, тейк — до открытия сделки.',
+                    'Ведите журнал сделок: эмоции, причины входа, результат.',
+                    'После 2–3 убытков подряд — стоп-торговля на день.',
+                    'Не торгуйте уставшим, в стрессе или после ссоры.',
+                    'Никогда не «усредняйте» убыточную позицию без плана.',
+                    'Оценивайте успех по соблюдению плана, а не по прибыли за день.'
+                ]
+            },
+            {
+                h: 'Пример',
+                text: 'Трейдер открыл лонг, цена пошла против него. Вместо стоп-лосса он «усредняется» (докупает), надеясь на разворот. Позиция растёт в объёме, убыток увеличивается. Один такой случай может обнулить месячную прибыль. План и стоп-лосс спасают от этого.'
+            }
+        ]
+    },
+    {
+        num: '05',
+        title: 'Торговый план и первые шаги',
+        short: 'Составите личный план, определите стратегию и узнаете, как безопасно начать с демо-счёта.',
+        theory: [
+            {
+                h: 'Что такое торговый план',
+                text: 'Это документ (на бумаге или в заметках), где описано: какими инструментами вы торгуете, на каком таймфрейме, по каким правилам входите и выходите, каким риском управляете. Без плана торговля превращается в азартную игру.'
+            },
+            {
+                h: 'Обязательные пункты плана',
+                list: [
+                    '<strong>Цель</strong> — например, «научиться стабильно торговать на демо 3 месяца».',
+                    '<strong>Инструменты</strong> — 1–2 актива, не больше, на старте.',
+                    '<strong>Таймфрейм</strong> — дневной или 4-часовой для новичка (меньше шума и ложных сигналов).',
+                    '<strong>Стратегия входа</strong> — конкретное условие (например, отбой от уровня + подтверждение свечой).',
+                    '<strong>Риск на сделку</strong> — 1–2%.',
+                    '<strong>Правила выхода</strong> — стоп-лосс и тейк-профит по R:R не ниже 1:2.',
+                    '<strong>Журнал</strong> — фиксировать каждую сделку и эмоции.'
+                ]
+            },
+            {
+                h: 'Первые шаги',
+                list: [
+                    '1. Откройте демо-счёт у брокера. Тренируйтесь минимум 1–2 месяца.',
+                    '2. Выберите один инструмент и один таймфрейм. Изучите его вдоль и поперёк.',
+                    '3. Отработайте одну стратегию до автоматизма. Не прыгайте между стратегиями.',
+                    '4. Ведите журнал: 50+ сделок на демо, затем анализируйте статистику.',
+                    '5. Только после стабильного плюса на демо — маленький реальный депозит (который не жалко потерять).',
+                    '6. Увеличивайте риск постепенно и только после подтверждённого результата.'
+                ]
+            },
+            {
+                h: 'Чего НЕ делать на старте',
+                list: [
+                    'Не торговать с плечом на реальные деньги.',
+                    'Не покупать «сигналы» и «курсы от гуру» с обещаниями 100% прибыли.',
+                    'Не брать кредиты для торговли.',
+                    'Не торговать на все сбережения.',
+                    'Не менять стратегию после каждой убыточной сделки.'
+                ]
+            }
+        ]
+    }
+];
+
+function buildModules() {
+    const grid = document.getElementById('modulesGrid');
+    grid.innerHTML = MODULES.map((m, i) => {
+        const theoryHTML = m.theory.map(t => {
+            let inner = '';
+            if (t.text) inner += `<p>${t.text}</p>`;
+            if (t.formula) inner += `<p><span class="formula">${t.formula}</span></p>`;
+            if (t.example) inner += `<div class="example-box">${t.example}</div>`;
+            if (t.list) inner += `<ul>${t.list.map(li => `<li>${li}</li>`).join('')}</ul>`;
+            return `<div class="theory-block"><h4>${t.h}</h4>${inner}</div>`;
+        }).join('');
+
+        return `
+            <article class="module-card" data-i="${i}">
+                <button class="module-head" onclick="toggleModule(${i})" aria-expanded="false">
+                    <span class="module-num">${m.num}</span>
+                    <div class="module-head-text">
+                        <h3>${m.title}</h3>
+                        <p>${m.short}</p>
+                    </div>
+                    <span class="module-toggle">+</span>
+                </button>
+                <div class="module-body">
+                    <div class="module-body-inner">${theoryHTML}</div>
+                </div>
+            </article>
+        `;
+    }).join('');
+}
+
+function toggleModule(i) {
+    const card = document.querySelector(`.module-card[data-i="${i}"]`);
+    const head = card.querySelector('.module-head');
+    const isOpen = card.classList.contains('open');
+    card.classList.toggle('open');
+    head.setAttribute('aria-expanded', String(!isOpen));
+}
+
+buildModules();
+
+
+/* ============================================================
+   2. ПРАКТИКА — 6 заданий
+   Типы: 'calc' (число), 'choice' (вариант), 'plan' (текст).
+   Прогресс сохраняется в localStorage.
+============================================================ */
+const TASKS = [
+    {
+        id: 't1',
+        type: 'calc',
+        badge: 'calc',
+        badgeLabel: 'Расчёт',
+        title: 'Задание 1. Расчёт риска',
+        text: 'У вас депозит $2000. Вы рискуете 2% на сделку. Стоп-лосс в 40 пунктов от входа. Сколько долларов вы теряете при срабатывании стопа?',
+        placeholder: 'Введите сумму в долларах',
+        answer: 40,
+        tolerance: 0,
+        hint: 'Сначала посчитайте 2% от 2000. Расстояние до стопа на размер позиции не влияет — риск в деньгах фиксирован заранее.',
+        explain: '2% от $2000 = $40. Правило 1–2% ограничивает убыток на сделку, независимо от расстояния до стопа.'
+    },
+    {
+        id: 't2',
+        type: 'calc',
+        badge: 'calc',
+        badgeLabel: 'Расчёт',
+        title: 'Задание 2. Размер позиции',
+        text: 'Депозит $5000, риск 1% на сделку. Расстояние до стоп-лосса — $25 на единицу актива. Сколько единиц актива можно купить?',
+        placeholder: 'Введите количество единиц',
+        answer: 2,
+        tolerance: 0,
+        hint: 'Риск в деньгах = 1% от $5000. Затем разделите риск на расстояние до стопа ($25).',
+        explain: '1% от $5000 = $50. $50 / $25 = 2 единицы. Если цена дойдёт до стопа, убыток составит ровно $50 (1% депозита).'
+    },
+    {
+        id: 't3',
+        type: 'choice',
+        badge: 'analysis',
+        badgeLabel: 'Анализ',
+        title: 'Задание 3. Определите тренд',
+        text: 'На графике видны последовательности: 50 → 48 → 52 → 49 → 54 → 51. Максимумы и минимумы повышаются. Какой это тренд?',
+        options: ['Восходящий', 'Нисходящий', 'Боковой', 'Разворотный'],
+        correct: 0,
+        hint: 'Смотрите на максимумы и минимумы. Если каждый следующий выше предыдущего — это восходящий тренд.',
+        explain: 'Higher highs (52, 54) и higher lows (48, 49, 51) — классический восходящий тренд. Тренд — друг трейдера.'
+    },
+    {
+        id: 't4',
+        type: 'choice',
+        badge: 'decision',
+        badgeLabel: 'Решение',
+        title: 'Задание 4. Разбор сделки',
+        text: 'Сделка открыта: лонг, риск $20, тейк-профит $60. Цена почти дошла до тейка, затем развернулась и сработал стоп-лосс. Что вы сделали неправильно?',
+        options: [
+            'Нужно было двигать стоп-лосс дальше, чтобы не фиксировать убыток',
+            'Нужно было дождаться тейка любой ценой, даже без стопа',
+            'Действовали по плану: стоп-лосс сработал — это нормальная часть торговли',
+            'Нужно было удвоить позицию, когда цена пошла против'
+        ],
+        correct: 2,
+        hint: 'Стоп-лосс — это защита, а не ошибка. Сделка с R:R 1:3 была хорошей по плану — убыток неизбежен в некоторых сделках.',
+        explain: 'Срабатывание стоп-лосса — часть работы. Если вы действовали по плану (R:R 1:3), сделка была правильной. Нельзя двигать стоп или отыгрываться — это ошибки психологии.'
+    },
+    {
+        id: 't5',
+        type: 'choice',
+        badge: 'decision',
+        badgeLabel: 'Решение',
+        title: 'Задание 5. Психология: тильт',
+        text: 'Вы получили 3 убытка подряд. Хочется «отыграться» и открыть сделку большего размера. Что делать?',
+        options: [
+            'Открыть сделку с увеличенным лотом, чтобы быстрее вернуть убытки',
+            'Остановить торговлю на сегодня, проанализировать сделки в журнале',
+            'Немедленно сменить стратегию на новую',
+            'Занять денег и увеличить депозит'
+        ],
+        correct: 1,
+        hint: 'Тильт — главный враг. Правило стоп-торговли после серии убытков защищает депозит.',
+        explain: 'Правило: после 2–3 убытков подряд — стоп-торговля на день. Нужно проанализировать сделки, а не мстить рынку. Увеличение лота после убытков — путь к обнулению депозита.'
+    },
+    {
+        id: 't6',
+        type: 'plan',
+        badge: 'plan',
+        badgeLabel: 'План',
+        title: 'Задание 6. Составьте план',
+        text: 'Заполните 3 пункта торгового плана для старта (кратко): 1) инструмент и таймфрейм, 2) риск на сделку и R:R, 3) правило после серии убытков.',
+        placeholder: 'Например: BTC/USDT, 4H; риск 1%, R:R 1:2; после 2 убытков — стоп на день',
+        minLength: 20,
+        hint: 'Хороший план — конкретный: инструмент, таймфрейм, % риска, R:R и правило стоп-торговли.',
+        explain: 'Пример хорошего ответа: «EUR/USD, дневной график; риск 1% на сделку, R:R 1:2; после 2 убытков подряд — стоп-торговля до завтра». Главное — конкретика и дисциплина.'
+    }
+];
+
+const PRACTICE_KEY = 'tradestart_practice';
+
+function loadPractice() {
+    try { return JSON.parse(localStorage.getItem(PRACTICE_KEY)) || {}; }
+    catch { return {}; }
+}
+function savePractice(state) {
+    try { localStorage.setItem(PRACTICE_KEY, JSON.stringify(state)); }
+    catch (e) { console.warn('Не удалось сохранить прогресс практики:', e); }
+}
+
+function buildPractice() {
+    const grid = document.getElementById('practiceGrid');
+    const state = loadPractice();
+
+    grid.innerHTML = TASKS.map(t => {
+        let bodyHTML = '';
+
+        if (t.type === 'calc') {
+            bodyHTML = `
+                <div class="task-input-row">
+                    <input class="task-input" type="number" step="any" data-id="${t.id}" placeholder="${t.placeholder}">
+                    <button class="btn btn-primary" style="padding:12px 22px;font-size:0.9rem" onclick="checkCalc('${t.id}')">Проверить</button>
+                </div>
+            `;
+        } else if (t.type === 'choice') {
+            bodyHTML = `
+                <div class="task-options">
+                    ${t.options.map((opt, oi) => `
+                        <button class="task-option" data-tid="${t.id}" data-oi="${oi}" onclick="checkChoice('${t.id}', ${oi}, this)">${opt}</button>
+                    `).join('')}
+                </div>
+            `;
+        } else if (t.type === 'plan') {
+            bodyHTML = `
+                <textarea class="task-input" data-id="${t.id}" rows="3" placeholder="${t.placeholder}" style="width:100%;resize:vertical;"></textarea>
+                <div class="task-input-row" style="margin-top:10px">
+                    <button class="btn btn-primary" style="padding:12px 22px;font-size:0.9rem" onclick="checkPlan('${t.id}')">Проверить</button>
+                </div>
+            `;
+        }
+
+        return `
+            <article class="task-card ${state[t.id] ? 'solved' : ''}" data-tid="${t.id}">
+                <span class="task-badge ${t.badge}">${t.badgeLabel}</span>
+                <h3>${t.title}</h3>
+                <p>${t.text}</p>
+                ${bodyHTML}
+                <button class="task-hint" onclick="toggleHint('${t.id}')">💡 Показать подсказку</button>
+                <div class="task-hint-text" data-hint="${t.id}">${t.hint}</div>
+                <div class="task-feedback" data-fb="${t.id}"></div>
+            </article>
+        `;
+    }).join('');
+
+    // Восстанавливаем решённые задания
+    TASKS.forEach(t => { if (state[t.id]) markSolvedFeedback(t); });
+
+    updatePracticeProgress();
+}
+
+function markSolvedFeedback(t) {
+    const fb = document.querySelector(`.task-feedback[data-fb="${t.id}"]`);
+    if (!fb) return;
+    fb.className = 'task-feedback show ok';
+    fb.innerHTML = `<strong>✅ Решено.</strong> ${t.explain}`;
+    const card = document.querySelector(`.task-card[data-tid="${t.id}"]`);
+    if (card) card.classList.add('solved');
+
+    // Для choice — подсвечиваем правильный
+    if (t.type === 'choice') {
+        const buttons = document.querySelectorAll(`.task-option[data-tid="${t.id}"]`);
+        buttons.forEach(b => {
+            b.disabled = true;
+            if (parseInt(b.dataset.oi) === t.correct) b.classList.add('correct');
+        });
+    }
+    // Для calc/plan — блокируем ввод
+    if (t.type === 'calc') {
+        const inp = document.querySelector(`.task-input[data-id="${t.id}"]`);
+        if (inp) { inp.disabled = true; inp.value = t.answer; }
+    }
+    if (t.type === 'plan') {
+        const ta = document.querySelector(`textarea.task-input[data-id="${t.id}"]`);
+        if (ta) { ta.disabled = true; if (!ta.value) ta.value = 'Ответ сохранён'; }
+    }
+}
+
+function checkCalc(id) {
+    const t = TASKS.find(x => x.id === id);
+    const inp = document.querySelector(`.task-input[data-id="${id}"]`);
+    const fb = document.querySelector(`.task-feedback[data-fb="${id}"]`);
+    const val = parseFloat(inp.value);
+    if (isNaN(val)) {
+        fb.className = 'task-feedback show err';
+        fb.textContent = 'Введите число.';
+        return;
+    }
+    const ok = Math.abs(val - t.answer) <= (t.tolerance || 0);
+    if (ok) {
+        fb.className = 'task-feedback show ok';
+        fb.innerHTML = `<strong>✅ Верно.</strong> ${t.explain}`;
+        inp.disabled = true;
+        markPracticeSolved(id);
+    } else {
+        fb.className = 'task-feedback show err';
+        fb.innerHTML = `<strong>❌ Неверно.</strong> Пересчитайте по формуле. Подсказка: ${t.hint}`;
+    }
+}
+
+function checkChoice(id, oi, btn) {
+    const t = TASKS.find(x => x.id === id);
+    const fb = document.querySelector(`.task-feedback[data-fb="${id}"]`);
+    const buttons = document.querySelectorAll(`.task-option[data-tid="${id}"]`);
+    buttons.forEach(b => b.disabled = true);
+    if (oi === t.correct) {
+        btn.classList.add('correct');
+        fb.className = 'task-feedback show ok';
+        fb.innerHTML = `<strong>✅ Верно.</strong> ${t.explain}`;
+        markPracticeSolved(id);
+    } else {
+        btn.classList.add('wrong');
+        buttons[t.correct].classList.add('correct');
+        fb.className = 'task-feedback show err';
+        fb.innerHTML = `<strong>❌ Неверно.</strong> Правильный ответ подсвечен. ${t.explain}`;
+    }
+}
+
+function checkPlan(id) {
+    const t = TASKS.find(x => x.id === id);
+    const ta = document.querySelector(`textarea.task-input[data-id="${id}"]`);
+    const fb = document.querySelector(`.task-feedback[data-fb="${id}"]`);
+    const val = (ta.value || '').trim();
+    if (val.length < t.minLength) {
+        fb.className = 'task-feedback show err';
+        fb.textContent = `Слишком коротко. Опишите подробнее (минимум ${t.minLength} символов).`;
+        return;
+    }
+    fb.className = 'task-feedback show ok';
+    fb.innerHTML = `<strong>✅ План составлен.</strong> ${t.explain}`;
+    ta.disabled = true;
+    markPracticeSolved(id);
+}
+
+function toggleHint(id) {
+    const el = document.querySelector(`.task-hint-text[data-hint="${id}"]`);
+    el.classList.toggle('show');
+}
+
+function markPracticeSolved(id) {
+    const state = loadPractice();
+    state[id] = true;
+    savePractice(state);
+    document.querySelector(`.task-card[data-tid="${id}"]`).classList.add('solved');
+    updatePracticeProgress();
+}
+
+function updatePracticeProgress() {
+    const state = loadPractice();
+    const done = TASKS.filter(t => state[t.id]).length;
+    document.getElementById('practiceDone').textContent = done;
+    document.getElementById('practiceTotal').textContent = TASKS.length;
+    document.getElementById('practiceFill').style.width = (done / TASKS.length * 100) + '%';
+}
+
+function resetPractice() {
+    if (!confirm('Сбросить прогресс практики?')) return;
+    localStorage.removeItem(PRACTICE_KEY);
+    buildPractice();
+}
+
+buildPractice();
+
+
+/* ============================================================
+   3. КВИЗ
+============================================================ */
+const QUIZ = [
+    {
+        q: 'Что такое «стоп-лосс»?',
+        options: [
+            'Приказ закрыть сделку с убытком при достижении заданной цены',
+            'Максимальная прибыль за день',
+            'Комиссия брокера за сделку',
+            'Индикатор тренда на графике'
+        ],
+        correct: 0,
+        explain: 'Стоп-лосс — это защитный ордер. Он автоматически закрывает позицию, если цена пошла против вас, ограничивая убыток заранее заданной суммой.'
+    },
+    {
+        q: 'Что означает «лонг» (long)?',
+        options: [
+            'Продажа актива в расчёте на падение цены',
+            'Покупка актива в расчёте на рост цены',
+            'Удержание позиции более года',
+            'Хеджирование рисков фьючерсами'
+        ],
+        correct: 1,
+        explain: 'Лонг — ставка на рост. Вы покупаете актив дешевле, чтобы продать дороже. Противоположность — шорт (ставка на падение).'
+    },
+    {
+        q: 'Какое правило управления рисками считается базовым?',
+        options: [
+            'Рисковать не более 1–2% депозита в одной сделке',
+            'Всегда рисковать половиной депозита ради быстрой прибыли',
+            'Не использовать стоп-лосс, чтобы не фиксировать убыток',
+            'Увеличивать позицию после каждого убытка'
+        ],
+        correct: 0,
+        explain: 'Риск 1–2% на сделку позволяет пережить серию убытков и сохранить депозит. Это основа мани-менеджмента.'
+    },
+    {
+        q: 'Что такое «тейк-профит»?',
+        options: [
+            'Ордер на закрытие сделки с прибылью при достижении заданной цены',
+            'Тип графика для анализа',
+            'Комиссия за вывод средств',
+            'Индикатор перекупленности'
+        ],
+        correct: 0,
+        explain: 'Тейк-профит фиксирует прибыль автоматически, когда цена достигает заданного уровня. Помогает не жадничать и работать по плану.'
+    },
+    {
+        q: 'Что такое «ликвидность» рынка?',
+        options: [
+            'Способность быстро купить или продать актив без сильного изменения цены',
+            'Размер комиссии брокера',
+            'Количество новостей об активе',
+            'Максимальная цена актива за год'
+        ],
+        correct: 0,
+        explain: 'Высокая ликвидность означает, что сделку можно совершить быстро по справедливой цене. Низкая ликвидность ведёт к проскальзыванию и резким скачкам.'
+    }
+];
+
+const quizStepsEl = document.getElementById('quizSteps');
+const quizProgressEl = document.getElementById('quizProgress');
+const quizResultEl = document.getElementById('quizResult');
+let currentQ = 0;
+let score = 0;
+let answered = false;
+
+function buildQuiz() {
+    quizStepsEl.innerHTML = '';
+    quizProgressEl.innerHTML = '';
+
+    QUIZ.forEach((_, i) => {
+        const bar = document.createElement('div');
+        bar.className = 'quiz-progress-bar' + (i === 0 ? ' active' : '');
+        quizProgressEl.appendChild(bar);
+    });
+
+    QUIZ.forEach((item, i) => {
+        const step = document.createElement('div');
+        step.className = 'quiz-step' + (i === 0 ? ' active' : '');
+        step.dataset.index = i;
+
+        const letters = ['А', 'Б', 'В', 'Г', 'Д'];
+        const optionsHTML = item.options.map((opt, oi) => `
+            <button class="quiz-option" data-oi="${oi}" onclick="answerQuiz(${i}, ${oi}, this)">
+                <span class="letter">${letters[oi]}</span>
+                <span>${opt}</span>
+            </button>
+        `).join('');
+
+        step.innerHTML = `
+            <span class="quiz-qnum">Вопрос ${i + 1} из ${QUIZ.length}</span>
+            <div class="quiz-question">${item.q}</div>
+            <div class="quiz-options">${optionsHTML}</div>
+            <div class="quiz-explanation" id="explain-${i}"></div>
+            <div class="quiz-nav">
+                <button class="btn btn-primary" id="next-${i}" style="display:none" onclick="nextQuiz()">Далее →</button>
+            </div>
+        `;
+        quizStepsEl.appendChild(step);
+    });
+}
+
+function answerQuiz(qIndex, optionIndex, btn) {
+    if (answered) return;
+    answered = true;
+    const item = QUIZ[qIndex];
+    const step = quizStepsEl.querySelector(`.quiz-step[data-index="${qIndex}"]`);
+    const buttons = step.querySelectorAll('.quiz-option');
+    const explainEl = document.getElementById(`explain-${qIndex}`);
+    const nextBtn = document.getElementById(`next-${qIndex}`);
+    buttons.forEach(b => b.disabled = true);
+
+    if (optionIndex === item.correct) {
+        btn.classList.add('correct');
+        score++;
+    } else {
+        btn.classList.add('wrong');
+        buttons[item.correct].classList.add('correct');
+    }
+
+    explainEl.innerHTML = `<strong>${optionIndex === item.correct ? '✅ Верно! ' : '❌ Не совсем. '}</strong>${item.explain}`;
+    explainEl.classList.add('show');
+
+    const isLast = qIndex === QUIZ.length - 1;
+    nextBtn.textContent = isLast ? 'Показать результат →' : 'Далее →';
+    nextBtn.style.display = 'inline-flex';
+}
+
+function nextQuiz() {
+    const currentStep = quizStepsEl.querySelector(`.quiz-step[data-index="${currentQ}"]`);
+    currentStep.classList.remove('active');
+    const bars = quizProgressEl.children;
+    bars[currentQ].classList.remove('active');
+    bars[currentQ].classList.add('done');
+    currentQ++;
+    if (currentQ >= QUIZ.length) { showQuizResult(); return; }
+    bars[currentQ].classList.add('active');
+    quizStepsEl.querySelector(`.quiz-step[data-index="${currentQ}"]`).classList.add('active');
+    answered = false;
+}
+
+function showQuizResult() {
+    quizStepsEl.style.display = 'none';
+    quizProgressEl.style.display = 'none';
+    quizResultEl.classList.add('show');
+
+    document.getElementById('quizScore').innerHTML = `${score}<small>/${QUIZ.length}</small>`;
+    const scoreEl = document.getElementById('quizScore');
+    const verdictEl = document.getElementById('quizVerdict');
+    const textEl = document.getElementById('quizResultText');
+    const percent = score / QUIZ.length;
+
+    if (percent === 1) {
+        scoreEl.style.color = 'var(--accent)';
+        verdictEl.textContent = '🏆 Отличный результат!';
+        textEl.textContent = 'Вы отлично усвоили базу. Самое время перейти к практике на демо-счёте и изучению модулей углублённо.';
+    } else if (percent >= 0.6) {
+        scoreEl.style.color = 'var(--warning)';
+        verdictEl.textContent = '👍 Хороший старт!';
+        textEl.textContent = 'Основы усвоены, но есть пробелы. Перечитайте словарь и раздел про риски, затем пройдите квиз снова.';
+    } else {
+        scoreEl.style.color = 'var(--danger)';
+        verdictEl.textContent = '📚 Стоит повторить материал';
+        textEl.textContent = 'Не расстраивайтесь — это только начало. Вернитесь к модулям и словарю, затем попробуйте снова.';
+    }
+}
+
+function restartQuiz() {
+    currentQ = 0; score = 0; answered = false;
+    quizResultEl.classList.remove('show');
+    quizStepsEl.style.display = '';
+    quizProgressEl.style.display = '';
+    buildQuiz();
+}
+buildQuiz();
+
+
+/* ============================================================
+   4. СЛОВАРЬ
+============================================================ */
+const GLOSSARY = [
+    { term: 'Лонг (Long)', def: 'Покупка актива в расчёте на рост цены. Заработок — разница между ценой покупки и продажи.' },
+    { term: 'Шорт (Short)', def: 'Продажа актива, взятого в долг, в расчёте на падение цены. Прибыль — если выкупить актив позже дешевле.' },
+    { term: 'Стоп-лосс (Stop-Loss)', def: 'Защитный ордер, который автоматически закрывает сделку при достижении заданного уровня убытка. Ограничивает потери.' },
+    { term: 'Тейк-профит (Take-Profit)', def: 'Ордер на фиксацию прибыли при достижении целевой цены. Помогает дисциплинированно забирать прибыль.' },
+    { term: 'Ликвидность', def: 'Способность рынка быстро поглощать сделки без сильного изменения цены. Чем выше — тем легче купить и продать актив.' },
+    { term: 'Волатильность', def: 'Степень колебания цены актива. Высокая волатильность — больше возможностей, но и больше риска.' },
+    { term: 'Спред', def: 'Разница между лучшей ценой покупки (bid) и продажи (ask). Это скрытая комиссия, которую платит трейдер.' },
+    { term: 'Плечо (Leverage)', def: 'Кредит от брокера, увеличивающий размер позиции. Увеличивает и прибыль, и убыток. Опасно для новичков.' },
+    { term: 'Проскальзывание', def: 'Исполнение сделки по цене хуже ожидаемой. Часто возникает на низколиквидных рынках или при резких движениях.' },
+    { term: 'Диверсификация', def: 'Распределение капитала между разными активами для снижения общего риска портфеля.' },
+    { term: 'Тренд', def: 'Устойчивое направление движения цены (восходящий, нисходящий или боковой). Тренд — друг трейдера.' },
+    { term: 'Тильт', def: 'Эмоциональное состояние после серии убытков, при котором трейдер принимает импульсивные решения и теряет ещё больше.' }
+];
+
+function buildGlossary() {
+    const acc = document.getElementById('accordion');
+    acc.innerHTML = GLOSSARY.map((item, i) => `
+        <div class="acc-item" data-i="${i}">
+            <button class="acc-header" onclick="toggleAcc(${i})" aria-expanded="false">
+                <span>${item.term}</span>
+                <span class="acc-icon">+</span>
+            </button>
+            <div class="acc-body"><p>${item.def}</p></div>
+        </div>
+    `).join('');
+}
+
+function toggleAcc(i) {
+    const item = document.querySelector(`.acc-item[data-i="${i}"]`);
+    const header = item.querySelector('.acc-header');
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.acc-item.open').forEach(el => {
+        el.classList.remove('open');
+        el.querySelector('.acc-header').setAttribute('aria-expanded', 'false');
+    });
+    if (!isOpen) {
+        item.classList.add('open');
+        header.setAttribute('aria-expanded', 'true');
+    }
+}
+buildGlossary();
+
+
+/* ============================================================
+   5. ЧЕК-ЛИСТ
+============================================================ */
+const CHECKLIST = [
+    { id: 'c1', text: 'Изучил, что такое трейдинг и как работают рынки' },
+    { id: 'c2', text: 'Разобрался с типами активов: акции, форекс, крипта' },
+    { id: 'c3', text: 'Понял, чем отличается теханализ от фундаментального' },
+    { id: 'c4', text: 'Узнал, что такое стоп-лосс и тейк-профит' },
+    { id: 'c5', text: 'Освоил правило риска 1–2% на сделку' },
+    { id: 'c6', text: 'Прошёл квиз и практические задания' },
+    { id: 'c7', text: 'Составил личный торговый план' },
+    { id: 'c8', text: 'Открыл демо-счёт и потренировался без реальных денег' }
+];
+
+const STORAGE_KEY = 'tradestart_checklist';
+function loadChecklist() {
+    try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; }
+    catch { return {}; }
+}
+function saveChecklist(state) {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+    catch (e) { console.warn('Не удалось сохранить чек-лист:', e); }
+}
+
+function buildChecklist() {
+    const wrap = document.getElementById('checklistItems');
+    const state = loadChecklist();
+    wrap.innerHTML = CHECKLIST.map(item => `
+        <label class="check-item">
+            <input type="checkbox" data-id="${item.id}" ${state[item.id] ? 'checked' : ''}>
+            <span class="check-text">${item.text}</span>
+        </label>
+    `).join('');
+    wrap.querySelectorAll('input[type="checkbox"]').forEach(cb => cb.addEventListener('change', onCheckChange));
+    updateCheckProgress();
+}
+function onCheckChange(e) {
+    const state = loadChecklist();
+    state[e.target.dataset.id] = e.target.checked;
+    saveChecklist(state);
+    updateCheckProgress();
+}
+function updateCheckProgress() {
+    const state = loadChecklist();
+    const total = CHECKLIST.length;
+    const done = CHECKLIST.filter(i => state[i.id]).length;
+    document.getElementById('checkProgressText').textContent = `${done} из ${total}`;
+    document.getElementById('checkFill').style.width = (done / total * 100) + '%';
+}
+buildChecklist();
+
+
+/* ============================================================
+   6. ПЛАВНЫЙ СКРОЛЛ
+============================================================ */
+document.querySelectorAll('a[href^="#"]').forEach(link => {
+    link.addEventListener('click', e => {
+        const target = document.querySelector(link.getAttribute('href'));
+        if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    });
+});
+</script>
+
+
+<!--
+================================================================
+  КАК РАСШИРЯТЬ САЙТ
+================================================================
+
+1) ДОБАВИТЬ МОДУЛЬ С ТЕОРИЕЙ
+   В JS найдите массив MODULES и добавьте объект:
+   {
+       num: '06',
+       title: 'Название модуля',
+       short: 'Краткое описание для шапки карточки.',
+       theory: [
+           { h: 'Подзаголовок', text: 'Текст абзаца.' },
+           { h: 'Список', list: ['<strong>Пункт</strong> — пояснение.', '...'] },
+           { h: 'Формула', text: 'Вступление', formula: 'Формула' },
+           { h: 'Пример', example: 'Текст примера' }
+       ]
+   }
+   Карточка, аккордеон и вёрстка построятся автоматически.
+
+2) ДОБАВИТЬ ПРАКТИЧЕСКОЕ ЗАДАНИЕ
+   В JS найдите массив TASKS и добавьте объект одного из типов:
+
+   Расчёт (число с проверкой):
+   {
+       id: 't7', type: 'calc', badge: 'calc', badgeLabel: 'Расчёт',
+       title: 'Задание 7. ...', text: 'Условие...',
+       placeholder: 'Введите число', answer: 42, tolerance: 0,
+       hint: 'Подсказка.', explain: 'Пояснение после верного ответа.'
+   }
+
+   Выбор варианта:
+   {
+       id: 't8', type: 'choice', badge: 'analysis', badgeLabel: 'Анализ',
+       title: '...', text: '...', options: ['A', 'Б', 'В', 'Г'],
+       correct: 1, hint: '...', explain: '...'
+   }
+
+   Текстовый ответ (план):
+   {
+       id: 't9', type: 'plan', badge: 'plan', badgeLabel: 'План',
+       title: '...', text: '...', placeholder: '...',
+       minLength: 20, hint: '...', explain: '...'
+   }
+
+   ВАЖНО: id должны быть уникальны — они используются как ключи
+   в localStorage. Прогресс сохраняется автоматически.
+
+3) ДОБАВИТЬ ВОПРОС В КВИЗ
+   В массиве QUIZ добавьте:
+   { q: 'Вопрос?', options: ['A', 'Б', 'В', 'Г'], correct: 0, explain: '...' }
+
+4) ДОБАВИТЬ ТЕРМИН В СЛОВАРЬ
+   В массиве GLOSSARY: { term: 'Название', def: 'Определение.' }
+
+5) ДОБАВИТЬ ПУНКТ В ЧЕК-ЛИСТ
+   В массиве CHECKLIST: { id: 'c9', text: 'Текст пункта' }
+   id — уникальный, используется в localStorage.
+
+6) СБРОСИТЬ ПРОГРЕСС ПОЛЬЗОВАТЕЛЯ
+   - Чек-лист: localStorage.removeItem('tradestart_checklist')
+   - Практика: localStorage.removeItem('tradestart_practice')
+   - Квиз не сохраняется (проходится заново каждый раз).
+   Кнопка сброса практики уже есть в интерфейсе.
+
+7) СМЕНИТЬ ТЕМУ
+   Все цвета — в :root в начале <style>. Поменяйте --accent и --bg.
+
+8) ДОБАВИТЬ ТАЙМЕР / ГЕЙМИФИКАЦИЮ
+   Точки расширения:
+   - markPracticeSolved(id) — вызывается при решении задания;
+   - onCheckChange(e) — при отметке чек-листа;
+   - showQuizResult() — при завершении квиза.
+   Сюда можно добавить начисление очков, уровни, бейджи.
+
+9) ДОСТУПНОСТЬ
+   Уже есть: семантические теги, aria-expanded у модулей и словаря,
+   нативные <button> и <input>, поддержка prefers-reduced-motion.
+   При добавлении интерактива не забывайте про клавиатуру.
+
+10) ИНТЕГРАЦИЯ С БЭКЕНДОМ
+    Точки отправки данных:
+    - markPracticeSolved() — прогресс практики;
+    - onCheckChange() — чек-лист;
+    - answerQuiz() / showQuizResult() — результаты квиза.
+    Используйте fetch('/api/...', { method: 'POST', body: JSON.stringify(...) }).
+================================================================
+-->
+</body>
+</html>
